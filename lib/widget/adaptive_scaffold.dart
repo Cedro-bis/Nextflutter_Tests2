@@ -23,11 +23,13 @@ class AdaptiveScaffold extends StatelessWidget {
       route: '/historique',
     ),
     _Destination(label: 'Ajouter', icon: Icons.add, route: '/form'),
+    _Destination(label: 'Recherche', icon: Icons.search, route: '/search'),
   ];
 
   int _selectedIndex(String location) {
     if (location.startsWith('/historique')) return 1;
     if (location.startsWith('/form')) return 2;
+    if (location.startsWith('/search')) return 3;
     return 0;
   }
 

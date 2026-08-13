@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class ContactModel {
   final String nom;
   final String postnom;
@@ -14,79 +16,30 @@ class ContactModel {
     required this.adresse,
     required this.isFavorite,
   });
-}
 
-List<ContactModel> contacts = [
-  ContactModel(
-    nom: 'Cedro',
-    postnom: 'Bisimwa',
-    numero: '+243993743957',
-    email: 'cebistmus@gmail.com',
-    adresse: 'Bukavu',
-    isFavorite: false,
-  ),
-  ContactModel(
-    nom: 'Cello',
-    postnom: 'Bisimwa',
-    numero: '+243993743543',
-    email: 'cebisimwas@gmail.com',
-    adresse: 'Kigali',
-    isFavorite: true,
-  ),
-  ContactModel(
-    nom: 'Thierry',
-    postnom: 'Tamare',
-    numero: '+3993743957',
-    email: 'tames@gmail.com',
-    adresse: 'Paris',
-    isFavorite: false,
-  ),
-  ContactModel(
-    nom: 'Pedro',
-    postnom: 'Ivano',
-    numero: '+1993743957',
-    email: 'pedromus@gmail.com',
-    adresse: 'Mexique',
-    isFavorite: true,
-  ),
-  ContactModel(
-    nom: 'Rodrigo',
-    postnom: 'Bisimwa',
-    numero: '+243812343957',
-    email: 'rodribius@gmail.com',
-    adresse: 'Bukavu',
-    isFavorite: true,
-  ),
-  ContactModel(
-    nom: 'Cisirika',
-    postnom: 'Nininahazwe',
-    numero: '+243993345675',
-    email: 'cegrand@gmail.com',
-    adresse: 'Kinshasa',
-    isFavorite: true,
-  ),
-  ContactModel(
-    nom: 'Christian',
-    postnom: 'Kamate',
-    numero: '+243876543978',
-    email: 'chriskamas@gmail.com',
-    adresse: 'Goma',
-    isFavorite: false,
-  ),
-  ContactModel(
-    nom: 'Ishara',
-    postnom: 'Ingwala',
-    numero: '+243993743957',
-    email: 'isharingwa@gmail.com',
-    adresse: 'Kinshasa',
-    isFavorite: false,
-  ),
-  ContactModel(
-    nom: 'Bernadette',
-    postnom: 'Nabintu',
-    numero: '0998765456',
-    email: 'nabiber@gmail.com',
-    adresse: 'Mont Réal',
-    isFavorite: true,
-  ),
-];
+  Map<String, dynamic> toJson() => {
+    'nom': nom,
+    'postnom': postnom,
+    'numero': numero,
+    'email': email,
+    'adresse': adresse,
+    'isFavorite': isFavorite,
+  };
+
+  static ContactModel fromJson(Map<String, dynamic> json) => ContactModel(
+    nom: json['nom'] as String? ?? '',
+    postnom: json['postnom'] as String? ?? '',
+    numero: json['numero'] as String? ?? '',
+    email: json['email'] as String? ?? '',
+    adresse: json['adresse'] as String? ?? '',
+    isFavorite: json['isFavorite'] as bool? ?? false,
+  );
+
+  static List<ContactModel> listFromJson(String source) {
+    final decoded = json.decode(source) as List<dynamic>;
+    return decoded.map((e) => fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  static String listToJson(List<ContactModel> list) =>
+      json.encode(list.map((e) => e.toJson()).toList());
+}

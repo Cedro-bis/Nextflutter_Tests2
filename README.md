@@ -1,21 +1,20 @@
 # nextflutter_test_2
 
-A new Flutter project.
-# Pour commencer exécuter l'application
+Projet restructuré : ajout de persistance, recherche, tests et amélioration UI.
+
+Principales modifications:
+- Persistance des contacts via `SharedPreferences` (`lib/services/storage_service.dart`).
+- Modèle `ContactModel` sérialisable (`lib/services/models/contact_model.dart`).
+- Écran de recherche : [lib/pages/search_page.dart](lib/pages/search_page.dart#L1-L120).
+- Ajout d'un 4ème écran dans la navigation principale via `AdaptiveScaffold`.
+- Formulaire amélioré avec validation et sauvegarde persistante (`lib/pages/formulaire.dart`).
+- Tests: `test/widget_test.dart`.
+
+Pour exécuter:
+
+```
+flutter pub get
+flutter test
 flutter run
-
-Les widgets réutilisables sont dans le fichier  lib/widget/
-Nous avons la navigation adaptive ainsi que 4 pages et le thème sombre fonctionne très bine.
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+cliquer sur un contact pour afficher ses détails
